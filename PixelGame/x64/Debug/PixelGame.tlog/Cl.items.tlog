@@ -1,1 +1,9 @@
 C:\Users\SSAFY\source\repos\PixelGame\PixelGame\main.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\main.obj
+C:\Users\SSAFY\source\repos\PixelGame\PixelGame\private\Core\Game.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\Game.obj
+C:\Users\SSAFY\source\repos\PixelGame\PixelGame\private\Core\GameStateManager.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\GameStateManager.obj
+C:\Users\SSAFY\source\repos\PixelGame\PixelGame\private\Entities\Character.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\Character.obj
+C:\Users\SSAFY\source\repos\PixelGame\PixelGame\private\Entities\Entity.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\Entity.obj
+C:\Users\SSAFY\source\repos\PixelGame\PixelGame\private\Entities\Player.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\Player.obj
+C:\Users\SSAFY\source\repos\PixelGame\PixelGame\private\States\TestCharacterState.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\TestCharacterState.obj
+C:\Users\SSAFY\source\repos\PixelGame\PixelGame\private\States\TestPlayerState.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\TestPlayerState.obj
+C:\Users\SSAFY\source\repos\PixelGame\PixelGame\private\States\TestState.cpp;C:\Users\SSAFY\source\repos\PixelGame\PixelGame\x64\Debug\TestState.obj

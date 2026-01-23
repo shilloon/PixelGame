@@ -76,3 +76,16 @@ bool GameStateManager::IsEmpty() const
 	return states.empty();
 }
 
+bool GameStateManager::CurrentStateShouldExit() const
+{
+	
+	if (!states.empty()) {
+
+		return states.top()->ShouldExit();
+
+	}
+
+	return false;
+
+}
+

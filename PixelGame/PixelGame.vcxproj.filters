@@ -18,6 +18,13 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="private\Core\GameStateManager.cpp" />
     <ClCompile Include="private\Core\Game.cpp" />
+    <ClCompile Include="private\States\TestState.cpp" />
+    <ClCompile Include="private\Entities\Entity.cpp" />
+    <ClCompile Include="private\Entities\Character.cpp" />
+    <ClCompile Include="private\States\TestCharacterState.cpp" />
+    <ClCompile Include="private\Entities\Player.cpp" />
+    <ClCompile Include="private\States\TestPlayerState.cpp" />
+    <ClCompile Include="private\Entities\Monster.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils\Constants.h">
@@ -33,5 +40,12 @@
     <ClInclude Include="public\States\IGameState.h" />
     <ClInclude Include="public\Core\GameStateManager.h" />
     <ClInclude Include="public\Core\Game.h" />
+    <ClInclude Include="public\States\TestState.h" />
+    <ClInclude Include="public\Entities\Entity.h" />
+    <ClInclude Include="public\Entities\Character.h" />
+    <ClInclude Include="public\States\TestCharacterState.h" />
+    <ClInclude Include="public\Entities\Player.h" />
+    <ClInclude Include="public\States\TestPlayerState.h" />
+    <ClInclude Include="public\Entities\Monster.h" />
   </ItemGroup>
 </Project>

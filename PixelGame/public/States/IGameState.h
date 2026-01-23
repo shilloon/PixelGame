@@ -6,6 +6,11 @@
 */
 
 class IGameState {
+
+protected:
+
+    bool shouldExit = false;
+
 public:
 
     virtual ~IGameState() = default;
@@ -24,5 +29,7 @@ public:
 
     // È­¸é ·»´õ¸µ
     virtual void Render(sf::RenderWindow& window) = 0;
+
+    bool ShouldExit() const { return shouldExit; }
 
 };

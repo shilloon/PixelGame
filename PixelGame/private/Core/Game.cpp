@@ -31,6 +31,13 @@ void Game::ProcessEvents()
 void Game::Update(float deltaTime)
 {
 
+	// 현재	상태가 종료를 원하실 제거
+	if (stateManager.CurrentStateShouldExit()) {
+
+		stateManager.PopState();
+
+	}
+
 	stateManager.Update(deltaTime);
 
 	if (stateManager.IsEmpty()) {

@@ -9,7 +9,10 @@
 */
 
 class GameStateManager {
+
+
 private:
+
     std::stack<std::unique_ptr<IGameState>> states;
 
 public:
@@ -37,5 +40,8 @@ public:
 
     // 상태가 있는지 확인
     bool IsEmpty() const;
+
+    // 현재 상태가 종료를 원하는지 확인
+    bool CurrentStateShouldExit() const;
 
 };
