@@ -33,6 +33,21 @@ void Game::Update(float deltaTime)
 
 	stateManager.Update(deltaTime);
 
+	if (stateManager.IsEmpty()) {
+
+		Quit();
+
+	}
+
+}
+
+void Game::Render()
+{
+
+	window.clear(sf::Color::Black);
+	stateManager.Render(window);
+	window.display();
+
 }
 
 void Game::Run()
@@ -47,6 +62,14 @@ void Game::Run()
 		Render();
 
 	}
+
+}
+
+void Game::Quit()
+{
+
+	isRunning = false;
+	window.close();
 
 }
 
