@@ -1,18 +1,24 @@
 #include <iostream>
+#include <ctime>
 #include "Core/Game.h"
-#include "States/TestMonsterState.h"  // 변경!
+#include "../public/States/TestBattleState.h"
 #include <memory>
 
 int main() {
+
+    // 랜덤 시드 초기화 (도망 확률 등에 사용)
+    srand(static_cast<unsigned int>(time(nullptr)));
+
     try {
-        std::cout << "=== Undertale Clone - Monster & Boss Test ===" << std::endl;
+    
+        std::cout << "=== Undertale Clone - Battle System Test ===" << std::endl;
 
         Game game;
 
-        auto testState = std::make_unique<TestMonsterState>();
+        auto testState = std::make_unique<TestBattleState>();
         game.SetInitialState(std::move(testState));
 
-        std::cout << "Starting monster test..." << std::endl;
+        std::cout << "Starting battle test..." << std::endl;
 
         game.Run();
 
@@ -20,8 +26,10 @@ int main() {
 
     }
     catch (const std::exception& e) {
+
         std::cerr << "Error: " << e.what() << std::endl;
         return -1;
+    
     }
 
     return 0;

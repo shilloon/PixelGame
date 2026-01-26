@@ -1,16 +1,3 @@
-﻿  main.cpp
-  Boss.cpp
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(15,22): warning C4305: '초기화 중': 'double'에서 '_Ty'(으)로 잘립니다.
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(15,22): warning C4305:         with
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(15,22): warning C4305:         [
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(15,22): warning C4305:             _Ty=float
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(15,22): warning C4305:         ]
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(36,22): warning C4305: '초기화 중': 'double'에서 '_Ty'(으)로 잘립니다.
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(36,22): warning C4305:         with
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(36,22): warning C4305:         [
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(36,22): warning C4305:             _Ty=float
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Boss.cpp(36,22): warning C4305:         ]
-  Monster.cpp
-  TestMonsterState.cpp
-  코드를 생성하고 있습니다...
+﻿  Scanning sources for module dependencies...
+  BattleSystem.cpp
   PixelGame.vcxproj -> C:\Users\SSAFY\Desktop\project\PixelGame\x64\Debug\PixelGame.exe

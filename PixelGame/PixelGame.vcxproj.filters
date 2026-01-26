@@ -27,6 +27,9 @@
     <ClCompile Include="private\Entities\Monster.cpp" />
     <ClCompile Include="private\Entities\Boss.cpp" />
     <ClCompile Include="private\States\TestMonsterState.cpp" />
+    <ClCompile Include="public\Battle\Actions\DefendAction.h" />
+    <ClCompile Include="private\Battle\BattleSystem.cpp" />
+    <ClCompile Include="private\States\TestBattleState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils\Constants.h">
@@ -51,5 +54,10 @@
     <ClInclude Include="public\Entities\Monster.h" />
     <ClInclude Include="public\Entities\Boss.h" />
     <ClInclude Include="public\States\TestMonsterState.h" />
+    <ClInclude Include="public\Battle\IBattleAction.h" />
+    <ClInclude Include="public\Battle\Actions\AttackAction.h" />
+    <ClInclude Include="public\Battle\Actions\FleeAction.h" />
+    <ClInclude Include="public\Battle\BattleSystem.h" />
+    <ClInclude Include="public\States\TestBattleState.h" />
   </ItemGroup>
 </Project>

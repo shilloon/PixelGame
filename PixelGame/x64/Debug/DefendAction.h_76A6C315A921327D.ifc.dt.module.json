@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Debug\\DefendAction.obj",
+            "outputs": [
+                "x64\\Debug\\DefendAction.h_76A6C315A921327D.ifc.dt.module.json",
+                "x64\\Debug\\DefendAction.h_76A6C315A921327D.ifc.dt.d.json",
+                "x64\\Debug\\DefendAction.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "C:\\Users\\SSAFY\\Desktop\\project\\PixelGame\\PixelGame\\public\\Battle\\Actions\\DefendAction.h",
+                    "source-path": "c:\\users\\ssafy\\desktop\\project\\pixelgame\\pixelgame\\public\\battle\\actions\\defendaction.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}
