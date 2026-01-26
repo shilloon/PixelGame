@@ -25,6 +25,8 @@
     <ClCompile Include="private\Entities\Player.cpp" />
     <ClCompile Include="private\States\TestPlayerState.cpp" />
     <ClCompile Include="private\Entities\Monster.cpp" />
+    <ClCompile Include="private\Entities\Boss.cpp" />
+    <ClCompile Include="private\States\TestMonsterState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils\Constants.h">
@@ -47,5 +49,7 @@
     <ClInclude Include="public\Entities\Player.h" />
     <ClInclude Include="public\States\TestPlayerState.h" />
     <ClInclude Include="public\Entities\Monster.h" />
+    <ClInclude Include="public\Entities\Boss.h" />
+    <ClInclude Include="public\States\TestMonsterState.h" />
   </ItemGroup>
 </Project>
