@@ -19,6 +19,9 @@ protected:
 	int defense;
 	int exp;
 
+	// 임시 스탯 버프
+	int tempDefenseBonus;
+
 	// 인벤토리
 	std::vector<std::shared_ptr<IItem>> inventory;
 	int maxInventorySize;
@@ -40,6 +43,11 @@ public:
 	virtual void GainExp(int amount);
 	virtual void LevelUp();
 	virtual int GetExpForNextLevel() const;
+
+	// 임시 버프 관리
+	void AddTempDefense(int amount);
+	void ClearTempBuffs();
+	int GetTotalDefense() const;
 
 	// Getter
 	int GetLevel() const { return level; }

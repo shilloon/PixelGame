@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="private\Battle\BattleSystem.cpp" />
+    <ClCompile Include="private\Battle\UI\Button.cpp" />
     <ClCompile Include="private\Core\Game.cpp" />
     <ClCompile Include="private\Core\GameStateManager.cpp" />
     <ClCompile Include="private\Entities\Boss.cpp" />
@@ -28,7 +29,9 @@
     <ClCompile Include="private\Entities\Entity.cpp" />
     <ClCompile Include="private\Entities\Monster.cpp" />
     <ClCompile Include="private\Entities\Player.cpp" />
+    <ClCompile Include="private\States\BattleState.cpp" />
     <ClCompile Include="private\States\TestBattleState.cpp" />
+    <ClCompile Include="private\States\TestButtonState.cpp" />
     <ClCompile Include="private\States\TestCharacterState.cpp" />
     <ClCompile Include="private\States\TestMonsterState.cpp" />
     <ClCompile Include="private\States\TestPlayerState.cpp" />
@@ -40,6 +43,7 @@
     <ClInclude Include="public\Battle\Actions\FleeAction.h" />
     <ClInclude Include="public\Battle\BattleSystem.h" />
     <ClInclude Include="public\Battle\IBattleAction.h" />
+    <ClInclude Include="public\Battle\UI\Button.h" />
     <ClInclude Include="public\Core\Game.h" />
     <ClInclude Include="public\Core\GameStateManager.h" />
     <ClInclude Include="public\Entities\Boss.h" />
@@ -47,8 +51,10 @@
     <ClInclude Include="public\Entities\Entity.h" />
     <ClInclude Include="public\Entities\Monster.h" />
     <ClInclude Include="public\Entities\Player.h" />
+    <ClInclude Include="public\States\BattleState.h" />
     <ClInclude Include="public\States\IGameState.h" />
     <ClInclude Include="public\States\TestBattleState.h" />
+    <ClInclude Include="public\States\TestButtonState.h" />
     <ClInclude Include="public\States\TestCharacterState.h" />
     <ClInclude Include="public\States\TestMonsterState.h" />
     <ClInclude Include="public\States\TestPlayerState.h" />

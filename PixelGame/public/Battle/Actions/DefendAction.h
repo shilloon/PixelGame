@@ -25,10 +25,7 @@ public:
 		std::cout << "\n>>> " << user->GetName() << " takes a defensive stance!" << std::endl;
 
 		// 일시적으로 방어력 증가
-		int currentDefense = user->GetDefense();
-		user->SetDefense(currentDefense + defenseBoost);
-
-		std::cout << "Defense +" << defenseBoost << "!" << std::endl;
+		user->AddTempDefense(defenseBoost);
 
 	}
 

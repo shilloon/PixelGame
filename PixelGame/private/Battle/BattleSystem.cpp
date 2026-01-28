@@ -73,15 +73,25 @@ void BattleSystem::ExecuteEnemyTurn()
 void BattleSystem::EndTurn()
 {
 
-	// 방어 상태 해제
 	// TODO: 상태 효과 시스템 추가 시 여기에 적용
 
 	if (currentTurn == Turn::Player) {
 
+		if (enemy) {
+
+			enemy->ClearTempBuffs();
+
+		}
 		currentTurn = Turn::Enemy;
 
 	}
 	else {
+
+		if (player) {
+
+			player->ClearTempBuffs();
+
+		}
 
 		currentTurn = Turn::Player;
 		turnCount++;

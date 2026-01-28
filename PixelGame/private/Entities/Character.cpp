@@ -4,21 +4,28 @@
 #include <iostream>
 
 Character::Character()
-	: Entity(), level(1), hp(100), maxHp(100), attack(10), defense(5), exp(0), maxInventorySize(20)
+	: Entity(), level(1), hp(100), maxHp(100), attack(10), defense(5), exp(0), maxInventorySize(20), tempDefenseBonus(0)
 	{ }
 
 Character::Character(const std::string & name, const sf::Vector2f & pos, int hp, int attack, int defense, int level)
-	: Entity(name, pos), level(level), hp(hp), maxHp(hp), attack(attack), defense(defense), exp(0), maxInventorySize(20)
+	: Entity(name, pos), level(level), hp(hp), maxHp(hp), attack(attack), defense(defense), exp(0), maxInventorySize(20), tempDefenseBonus(0)
 {}
 
 void Character::TakeDamage(int damage)
 {
 
 	// 방어력 적용
-	int actualDamage = std::max(1, damage - defense);
+	int totalDef = GetTotalDefense();
+	int actualDamage = std::max(1, damage - totalDef);
 	hp -= actualDamage;
 
 	std::cout << name << "took " << actualDamage << " damage! ";
+
+	if (tempDefenseBonus > 0) {
+
+		std::cout << "(Blocked " << (damage - actualDamage) << " with " << totalDef << " defense) ";
+
+	}
 
 	if (hp <= 0) {
 
@@ -115,6 +122,34 @@ int Character::GetExpForNextLevel() const
 	
 	// 레벨이 오를수록 필요 경험치 증가
 	return static_cast<int>(100 * std::pow(1.5, level - 1));
+
+}
+
+void Character::AddTempDefense(int amount)
+{
+
+	tempDefenseBonus += amount;
+	std::cout << name << "'s defense temporarily increased by " << amount << "!" << std::endl;
+
+}
+
+void Character::ClearTempBuffs()
+{
+
+	if (tempDefenseBonus > 0) {
+
+		std::cout << name << "'s temporary defense bonus wore off." << std::endl;
+
+	}
+
+	tempDefenseBonus = 0;
+
+}
+
+int Character::GetTotalDefense() const
+{
+	
+	return defense + tempDefenseBonus;
 
 }
 
