@@ -33,6 +33,15 @@
     <ClCompile Include="private\Battle\UI\Button.cpp" />
     <ClCompile Include="private\States\TestButtonState.cpp" />
     <ClCompile Include="private\States\BattleState.cpp" />
+    <ClCompile Include="private\Map\Tile.cpp" />
+    <ClCompile Include="private\Map\Map.cpp" />
+    <ClCompile Include="private\Map\Maps\TestMap.cpp" />
+    <ClCompile Include="private\States\ExplorationState.cpp" />
+    <ClCompile Include="private\Map\Maps\RuinsMap.cpp" />
+    <ClCompile Include="private\Map\Maps\SnowdinMap.cpp" />
+    <ClCompile Include="private\Map\Maps\WaterfallMap.cpp" />
+    <ClCompile Include="private\Map\Maps\SnowdinTownMap.cpp" />
+    <ClCompile Include="private\Map\MapFactory.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils\Constants.h">
@@ -65,5 +74,14 @@
     <ClInclude Include="public\Battle\UI\Button.h" />
     <ClInclude Include="public\States\TestButtonState.h" />
     <ClInclude Include="public\States\BattleState.h" />
+    <ClInclude Include="public\Map\Tile.h" />
+    <ClInclude Include="public\Map\Map.h" />
+    <ClInclude Include="public\Map\Maps\TestMap.h" />
+    <ClInclude Include="public\States\ExplorationState.h" />
+    <ClInclude Include="public\Map\Maps\RuinsMap.h" />
+    <ClInclude Include="public\Map\Maps\SnowdinMap.h" />
+    <ClInclude Include="public\Map\Maps\WaterfallMap.h" />
+    <ClInclude Include="public\Map\Maps\SnowdinTownMap.h" />
+    <ClInclude Include="public\Map\MapFactory.h" />
   </ItemGroup>
 </Project>

@@ -8,6 +8,7 @@
     상태 관리만 담당
 */
 
+// SRP
 class GameStateManager {
 
 

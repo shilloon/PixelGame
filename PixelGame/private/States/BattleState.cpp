@@ -123,9 +123,10 @@ void BattleState::Update(float deltaTime)
 
 		battleEndTimer += deltaTime;
 
-		// 3초 후 자동으로 State 종료
-		if (battleEndTimer >= 3.0f) {
+		// 2초 후 자동으로 State 종료
+		if (battleEndTimer >= 2.0f) {
 
+			std::cout << "\nReturning to exploration..." << std::endl;
 			shouldExit = true;
 
 		}

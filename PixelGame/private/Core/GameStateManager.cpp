@@ -5,6 +5,7 @@ void GameStateManager::PushState(std::unique_ptr<IGameState> state)
 
 	if (state) {
 
+		state->SetStateManager(this);
 		state->Enter();
 		states.push(std::move(state));
 
@@ -40,6 +41,12 @@ void GameStateManager::ChangeState(std::unique_ptr<IGameState> state)
 
 void GameStateManager::Update(float deltaTime)
 {
+
+	if (CurrentStateShouldExit()) {
+
+		PopState();
+
+	}
 
 	if (!states.empty()) {
 
