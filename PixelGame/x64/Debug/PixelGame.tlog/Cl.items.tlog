@@ -8,6 +8,7 @@ C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Character.cp
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Entity.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\Entity.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Monster.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\Monster.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Entities\Player.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\Player.obj
+C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Items\ItemFactory.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\ItemFactory.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Map\Map.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\Map.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Map\MapFactory.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\MapFactory.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Map\Maps\RuinsMap.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\RuinsMap.obj
@@ -18,6 +19,7 @@ C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Map\Maps\WaterfallMap
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\Map\Tile.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\Tile.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\States\BattleState.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\BattleState.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\States\ExplorationState.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\ExplorationState.obj
+C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\States\InventoryState.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\InventoryState.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\States\TestBattleState.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\TestBattleState.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\States\TestButtonState.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\TestButtonState.obj
 C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\private\States\TestCharacterState.cpp;C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\x64\Debug\TestCharacterState.obj

@@ -49,13 +49,34 @@ public:
 	void SetPosition(const sf::Vector2f& pos);
 	void SetSize(const sf::Vector2f& size);
 	void SetText(const std::string& label);
+	void SetTextColor(const sf::Color& color) { text.setFillColor(color); }
 	void SetColors(const sf::Color& normal, const sf::Color& hover, const sf::Color& pressed, const sf::Color& disabled);
 	void SetOnClick(std::function<void()> callback) { onClick = callback; }
-	void SetEnabled(bool enabled) { isEnabled = enabled; }
+	void SetEnabled(bool enabled)
+	{
+
+		isEnabled = enabled; 
+	
+		isPressed = false;
+
+		if (!enabled) {
+
+			isHovered = false;
+			shape.setFillColor(sf::Color(80, 80, 80));
+
+		}
+		else {
+
+			shape.setFillColor(normalColor);
+
+		}
+	}
 
 	// Getters
 	bool IsHovered() const { return isHovered; }
 	bool IsEnabled() const { return isEnabled; }
+	const std::string& GetText() const { return text.getString(); }
+	const sf::Color& GetTextColor() const { return text.getFillColor(); }
 	sf::FloatRect GetBounds() const { return shape.getGlobalBounds(); }
 
 };

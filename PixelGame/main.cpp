@@ -17,7 +17,7 @@ int main() {
         Game game;
 
         // 플레이어 생성
-        auto player = std::make_shared<Player>("", sf::Vector2f(0.0f, 0.0f));
+        auto player = std::make_shared<Player>("Frisk", sf::Vector2f(0.0f, 0.0f));
         player->SetLevel(5);
         player->SetHP(100);
         player->SetMaxHP(100);

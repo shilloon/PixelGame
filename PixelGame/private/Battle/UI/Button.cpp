@@ -66,8 +66,10 @@ void Button::Update(const sf::Vector2i& mousePos)
 	}
 
 	// 마우스가 버튼 위에 있는지 체크
-	sf::Vector2f mousePosF(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y));
-	isHovered = shape.getGlobalBounds().contains(mousePosF);
+	sf::FloatRect bounds = shape.getGlobalBounds();
+	bool mouseOver = bounds.contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y));
+
+	isHovered = mouseOver;
 
 	// 상태에 따라 색상 변경
 	if (isPressed) {
@@ -78,17 +80,13 @@ void Button::Update(const sf::Vector2i& mousePos)
 	else if (isHovered) {
 
 		shape.setFillColor(hoverColor);
-		shape.setOutlineColor(sf::Color::Yellow);
 
 	}
 	else {
 
 		shape.setFillColor(normalColor);
-		shape.setOutlineColor(sf::Color::White);
 
 	}
-
-	text.setFillColor(sf::Color::White);
 
 }
 
@@ -127,18 +125,51 @@ void Button::HandleRelease()
 
 	isPressed = false;
 
+	if (isHovered && isEnabled) {
+
+		shape.setFillColor(hoverColor);
+
+	}
+	else {
+
+		shape.setFillColor(normalColor);
+
+	}
 }
 
 void Button::Render(sf::RenderWindow& window)
 {
 
-	window.draw(shape);
+	sf::Vector2i mousePos = sf::Mouse::getPosition(window);
 
-	if (font) {
+	if (shape.getGlobalBounds().contains(static_cast<float>(mousePos.x), static_cast<float>(mousePos.y))) {
 
-		window.draw(text);
+		if (!isPressed && isEnabled) {
+
+			shape.setFillColor(hoverColor);
+
+		}
 
 	}
+	else {
+
+		if (!isPressed && isEnabled) {
+
+			shape.setFillColor(normalColor);
+
+		}
+
+	}
+
+	if (!isEnabled) {
+
+		shape.setFillColor(sf::Color(80, 80, 80));
+
+	}
+
+	window.draw(shape);
+
+	window.draw(text);
 
 }
 

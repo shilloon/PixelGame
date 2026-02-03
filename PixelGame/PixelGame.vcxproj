@@ -29,6 +29,7 @@
     <ClCompile Include="private\Entities\Entity.cpp" />
     <ClCompile Include="private\Entities\Monster.cpp" />
     <ClCompile Include="private\Entities\Player.cpp" />
+    <ClCompile Include="private\Items\ItemFactory.cpp" />
     <ClCompile Include="private\Map\Map.cpp" />
     <ClCompile Include="private\Map\MapFactory.cpp" />
     <ClCompile Include="private\Map\Maps\RuinsMap.cpp" />
@@ -39,6 +40,7 @@
     <ClCompile Include="private\Map\Tile.cpp" />
     <ClCompile Include="private\States\BattleState.cpp" />
     <ClCompile Include="private\States\ExplorationState.cpp" />
+    <ClCompile Include="private\States\InventoryState.cpp" />
     <ClCompile Include="private\States\TestBattleState.cpp" />
     <ClCompile Include="private\States\TestButtonState.cpp" />
     <ClCompile Include="private\States\TestCharacterState.cpp" />
@@ -48,6 +50,12 @@
     <ClCompile Include="public\Battle\Actions\DefendAction.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="public\Items\Armor.h" />
+    <ClInclude Include="public\Items\HealingItem.h" />
+    <ClInclude Include="public\Items\IEquipable.h" />
+    <ClInclude Include="public\Items\IItem.h" />
+    <ClInclude Include="public\Items\ItemFactory.h" />
+    <ClInclude Include="public\Items\IUsable.h" />
     <ClInclude Include="public\Battle\Actions\AttackAction.h" />
     <ClInclude Include="public\Battle\Actions\FleeAction.h" />
     <ClInclude Include="public\Battle\BattleSystem.h" />
@@ -60,6 +68,7 @@
     <ClInclude Include="public\Entities\Entity.h" />
     <ClInclude Include="public\Entities\Monster.h" />
     <ClInclude Include="public\Entities\Player.h" />
+    <ClInclude Include="public\Items\Weapon.h" />
     <ClInclude Include="public\Map\Map.h" />
     <ClInclude Include="public\Map\MapFactory.h" />
     <ClInclude Include="public\Map\Maps\RuinsMap.h" />
@@ -71,6 +80,7 @@
     <ClInclude Include="public\States\BattleState.h" />
     <ClInclude Include="public\States\ExplorationState.h" />
     <ClInclude Include="public\States\IGameState.h" />
+    <ClInclude Include="public\States\InventoryState.h" />
     <ClInclude Include="public\States\TestBattleState.h" />
     <ClInclude Include="public\States\TestButtonState.h" />
     <ClInclude Include="public\States\TestCharacterState.h" />

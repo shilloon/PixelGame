@@ -3,7 +3,8 @@
 #include <cmath>
 
 Player::Player()
-	: Character("Frisk", sf::Vector2f(400.0f, 300.0f), 100, 15, 5, 1), moveSpeed(150.0f), velocity(0.0f, 0.0f), gold(0), facing(Direction::Down)
+	: Character("Frisk", sf::Vector2f(400.0f, 300.0f), 100, 15, 5, 1), moveSpeed(150.0f), velocity(0.0f, 0.0f), gold(0), facing(Direction::Down),
+	maxInventorySize(8), equippedWeapon(nullptr), equippedArmor(nullptr)
 {
 
 	// 비주얼 설정 ( 임시 )
@@ -17,7 +18,8 @@ Player::Player()
 }
 
 Player::Player(const std::string& name, const sf::Vector2f& startPos)
-	: Character(name, startPos, 100, 15, 5, 1), moveSpeed(150.0f), velocity(0.0f, 0.0f), gold(0), facing(Direction::Down)
+	: Character(name, startPos, 100, 15, 5, 1), moveSpeed(150.0f), velocity(0.0f, 0.0f), gold(0), facing(Direction::Down),
+	maxInventorySize(8), equippedWeapon(nullptr), equippedArmor(nullptr)
 {
 
 	visualShape.setSize(sf::Vector2f(32.0f, 32.0f));
@@ -25,7 +27,7 @@ Player::Player(const std::string& name, const sf::Vector2f& startPos)
 	visualShape.setOutlineColor(sf::Color::White);
 	visualShape.setOutlineThickness(2.0f);
 	visualShape.setOrigin(16.0f, 16.0f);
-	visualShape.setPosition(position);
+	visualShape.setPosition(startPos);
 
 }
 
@@ -170,6 +172,199 @@ bool Player::SpendGold(int amount)
 
 	std::cout << "Not enough gold! Need: " << amount << ", Have: " << gold << std::endl;
 	return false;
+
+}
+
+bool Player::AddItem(std::shared_ptr<IItem> item)
+{
+
+	if (!item) {
+
+		std::cout << "Error: Null item!" << std::endl;
+		return false;
+
+	}
+
+	if (IsInventoryFull()) {
+
+		std::cout << "Inventory is full!" << std::endl;
+		return false;
+
+	}
+
+	inventory.push_back(item);
+	std::cout << "Added " << item->GetName() << " to inventory." << std::endl;
+	std::cout << "Inventory: " << inventory.size() << "/" << maxInventorySize << std::endl;
+	return true;
+
+}
+
+bool Player::RemoveItem(std::shared_ptr<IItem> item)
+{
+	
+	if (!item) {
+
+		return false;
+
+	}
+
+	for (auto it = inventory.begin(); it != inventory.end(); ++it) {
+
+		if (*it == item) {
+
+			std::cout << "Removed " << item->GetName() << " from inventory." << std::endl;
+			inventory.erase(it);
+			return true;
+
+		}
+
+	}
+
+	std::cout << "Item not found in inventory!" << std::endl;
+	return false;
+
+}
+
+bool Player::HasItem(const std::string& itemName) const
+{
+	
+	for (const auto& item : inventory) {
+
+		if (item && std::string(item->GetName()) == itemName) {
+
+			return true;
+
+		}
+
+	}
+
+	return false;
+
+}
+
+bool Player::UseItem(std::shared_ptr<IItem> item)
+{
+	
+	if (!item) {
+
+		return false;
+
+	}
+
+	if (!item->IsUsable()) {
+
+		std::cout << item->GetName() << " cannot be used here." << std::endl;
+		return false;
+
+	}
+
+	auto usableItem = std::dynamic_pointer_cast<IUsable>(item);
+	if (usableItem) {
+
+		usableItem->Use(this);
+		RemoveItem(item);
+		return true;
+
+	}
+
+	return false;
+
+}
+
+bool Player::EquipItem(std::shared_ptr<IEquipable> equipment)
+{
+	
+	if (!equipment) {
+
+		return false;
+
+	}
+
+	if (!equipment->IsEquipable()) {
+
+		std::cout << equipment->GetName() << " cannot be equipped." << std::endl;
+		return false;
+
+	}
+
+	EquipmentSlot slot = equipment->GetSlot();
+
+	if (slot == EquipmentSlot::Weapon) {
+
+
+		if (equippedWeapon == equipment) {
+
+			std::cout << "\nUnequipping" << equipment->GetName() << "..." << std::endl;
+			UnequipWeapon();
+			return true;
+
+		}
+
+		if (equippedWeapon) {
+
+			equippedWeapon->Unequip(this);
+
+		}
+
+		equipment->Equip(this);
+		equippedWeapon = equipment;
+
+		std::cout << "Equipped weapon: " << equipment->GetName() << std::endl;
+		return true;
+
+	}
+
+	else if (slot == EquipmentSlot::Armor) {
+
+		if (equippedArmor == equipment) {
+
+			std::cout << "\nUnequipping" << equipment->GetName() <<  "..." << std::endl;
+			UnequipArmor();
+			return true;
+
+		}
+
+		if (equippedArmor) {
+
+			equippedArmor->Unequip(this);
+
+		}
+
+		equipment->Equip(this);
+		equippedArmor = equipment;
+
+		std::cout << "Equipped armor: " << equipment->GetName() << std::endl;
+		return true;
+
+	}
+
+	return false;
+
+}
+
+void Player::UnequipWeapon()
+{
+
+	if (equippedWeapon) {
+
+		equippedWeapon->Unequip(this);
+		std::cout << "Unequipped weapon: " << equippedWeapon->GetName() << std::endl;
+		equippedWeapon = nullptr;
+
+	}
+
+}
+
+void Player::UnequipArmor()
+{
+
+	if (equippedArmor) {
+
+		equippedArmor->Unequip(this);
+		std::cout << "Unequipped armor: " << equippedArmor->GetName() << std::endl;
+		equippedArmor = nullptr;
+
+	}
 
 }
 

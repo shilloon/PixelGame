@@ -42,6 +42,8 @@
     <ClCompile Include="private\Map\Maps\WaterfallMap.cpp" />
     <ClCompile Include="private\Map\Maps\SnowdinTownMap.cpp" />
     <ClCompile Include="private\Map\MapFactory.cpp" />
+    <ClCompile Include="private\Items\ItemFactory.cpp" />
+    <ClCompile Include="private\States\InventoryState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils\Constants.h">
@@ -83,5 +85,13 @@
     <ClInclude Include="public\Map\Maps\WaterfallMap.h" />
     <ClInclude Include="public\Map\Maps\SnowdinTownMap.h" />
     <ClInclude Include="public\Map\MapFactory.h" />
+    <ClInclude Include="public\Items\IItem.h" />
+    <ClInclude Include="public\Items\IUsable.h" />
+    <ClInclude Include="public\Items\IEquipable.h" />
+    <ClInclude Include="public\Items\HealingItem.h" />
+    <ClInclude Include="public\Items\Weapon.h" />
+    <ClInclude Include="public\Items\Armor.h" />
+    <ClInclude Include="public\Items\ItemFactory.h" />
+    <ClInclude Include="public\States\InventoryState.h" />
   </ItemGroup>
 </Project>

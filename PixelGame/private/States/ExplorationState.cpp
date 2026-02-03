@@ -1,6 +1,8 @@
 #include "../public/States/ExplorationState.h"
 #include "../public/Utils/Constants.h"
 #include "../public/Map/Maps/TestMap.h"
+#include "../public/Items/ItemFactory.h"
+#include "../public/states/InventoryState.h"
 #include <iostream>
 #include <sstream>
 #include <cmath>
@@ -366,9 +368,10 @@ void ExplorationState::Enter()
 		// 안내 텍스트
 		instructionText.setFont(font);
 		instructionText.setString(
-			"WASD: Move | C/I: Stats\n"
+			"WASD: Move | C/I: Stats | X: Inventory\n"
 			"GREEN: Monsters | BROWN: Doors\n"
 			"[DEBUG] L: +50 EXP | H: Heal | B: Battle\n"
+			"[ITEM] 1:Candy 2:Knife 3:Ribbon 4:Use/Equip 5:List 0:Clear\n"
 			"ESC: Exit"
 		);
 		instructionText.setCharacterSize(14);
@@ -548,40 +551,211 @@ void ExplorationState::HandleInput(const sf::Event& event)
 
 		}
 
-		// 디버그용 강제 전투
-		if (event.key.code == sf::Keyboard::B && !showStats) {
+		// 인벤토리 열기
+		if (event.key.code == sf::Keyboard::X) {
 
-			std::cout << "\n[DEBUG] forcing battle encounter!" << std::endl;
-			auto enemy = currentMap->SpawnRandomMonster();
-			InitiateBattle(std::move(enemy));
+			if (!showStats && stateManager) {
 
-		}
-
-		// 디버그용 경험치 획득
-		if (event.key.code == sf::Keyboard::L && !showStats) {
-
-			if (player) {
-
-				std::cout << "\n[DEBUG] Gaining 50 EXP..." << std::endl;
-				player->GainExp(50);
-
-				if (showStats) {
-
-					UpdateStatsDisplay();
-
-				}
+				std::cout << "\n[Opening Inventory]" << std::endl;
+				auto inventoryState = std::make_unique<InventoryState>(player);
+				stateManager->PushState(std::move(inventoryState));
 
 			}
 
 		}
 
-		// 디버그용 체력 획득
-		if (event.key.code == sf::Keyboard::H && !showStats) {
+		// 디버그 키
+		if (!showStats) {
 
-			if (player) {
+			if (event.key.code == sf::Keyboard::B) {
 
-				std::cout << "\n[DEBUG] Healing to full HP..." << std::endl;
-				player->Heal(player->GetMaxHP());
+				std::cout << "\n[DEBUG] Forcing battle encounter!" << std::endl;
+				auto enemy = currentMap->SpawnRandomMonster();
+				InitiateBattle(std::move(enemy));
+
+			}
+
+			if (event.key.code == sf::Keyboard::L) {
+
+				if (player) {
+
+					std::cout << "\n[DEBUG] Gaining 50 EXP..." << std::endl;
+					player->GainExp(50);
+
+				}
+
+			}
+
+			if (event.key.code == sf::Keyboard::H) {
+
+				if (player) {
+
+					std::cout << "\n[DEBUG] Healing to full HP..." << std::endl;
+					player->Heal(player->GetMaxHP());
+
+				}
+
+			}
+
+			if (event.key.code == sf::Keyboard::Num1) {
+
+				if (player) {
+
+					std::cout << "\n[TEST] Adding Monster Candy..." << std::endl;
+					auto item = ItemFactory::CreateItem("Monster Candy");
+					if (item) {
+
+						player->AddItem(item);
+
+					}
+
+				}
+
+			}
+
+			if (event.key.code == sf::Keyboard::Num2) {
+
+				if (player) {
+
+					std::cout << "\n[TEST] Adding Toy Knife..." << std::endl;
+					auto item = ItemFactory::CreateItem("Toy Knife");
+					if (item) {
+
+						player->AddItem(item);
+
+					}
+
+				}
+
+			}
+
+			if (event.key.code == sf::Keyboard::Num3) {
+
+				if (player) {
+
+					std::cout << "\n[TEST] Adding Faded Ribbon..." << std::endl;
+					auto item = ItemFactory::CreateItem("Faded Ribbon");
+					if (item) {
+
+						player->AddItem(item);
+
+					}
+
+				}
+
+			}
+
+			if (event.key.code == sf::Keyboard::Num4) {
+
+				if (player) {
+
+					static size_t itemIndex = 0;
+
+					auto& inventory = player->GetInventory();
+					if (inventory.empty()) {
+
+						std::cout << "\n[TEST] Inventory is empty!" << std::endl;
+						return;
+
+					}
+
+					// 인덱스 순환
+					if (itemIndex >= inventory.size()) {
+
+						itemIndex = 0;
+
+					}
+
+					auto item = inventory[itemIndex];
+					std::cout << "\n[TEXT] Using Item " << (itemIndex + 1) << "/"
+						<< inventory.size() << ": " << item->GetName() << std::endl;
+
+					if (item->IsUsable()) {
+
+						player->UseItem(item);
+
+					}
+					else if(item->IsEquipable()){
+					
+						auto equipment = std::dynamic_pointer_cast<IEquipable>(item);
+						if (equipment) {
+
+							player->EquipItem(equipment);
+
+						}
+
+						itemIndex++;
+
+					}
+
+				}
+
+			}
+
+			if (event.key.code == sf::Keyboard::Num5) {
+
+				if (player) {
+
+					std::cout << "\n=== INVENTORY ===" << std::endl;
+					auto& inventory = player->GetInventory();
+					if (inventory.empty()) {
+
+						std::cout << " (empty)" << std::endl;
+
+					}
+					else {
+
+						for (size_t i = 0; i < inventory.size(); ++i) {
+
+							auto item = inventory[i];
+							std::string marker = "";
+
+							if (item->IsEquipable()) {
+
+								auto equip = std::dynamic_pointer_cast<IEquipable>(item);
+								if (equip == player->GetEquippedWeapon() || equip == player->GetEquippedArmor()) {
+
+									marker = " [EQUIPPED]";
+
+								}
+
+							}
+
+							std::cout << "  " << (i + 1) << ". " << item->GetName() << marker << std::endl;
+							std::cout << "     " << item->GetDescription() << std::endl;
+
+						}
+
+					}
+
+					std::cout << "\n=== EQUIPMENT ===" << std::endl;
+					auto weapon = player->GetEquippedWeapon();
+					auto armor = player->GetEquippedArmor();
+					std::cout << "  Weapon: " << (weapon ? weapon->GetName() : "None") << std::endl;
+					std::cout << "  Armor: " << (armor ? armor->GetName() : "None") << std::endl;
+					std::cout << "==================" << std::endl;
+				}
+
+			}
+
+			if (event.key.code == sf::Keyboard::Num0) {
+
+				if (player) {
+
+					std::cout << "\n[TEST] Clearing inventory and equipment..." << std::endl;
+					player->UnequipWeapon();
+					player->UnequipArmor();
+
+					auto& inventory = player->GetInventory();
+					while (!inventory.empty()) {
+
+						player->RemoveItem(inventory[0]);
+
+					}
+
+					std::cout << "Inventory cleared!" << std::endl;
+
+				}
 
 			}
 
@@ -674,11 +848,11 @@ void ExplorationState::Render(sf::RenderWindow& window)
 
 		// 스탯 박스
 		sf::RectangleShape box;
-		box.setSize(sf::Vector2f(450.0f, 500.0f)); 
+		box.setSize(sf::Vector2f(450.0f, 480.0f)); 
 		box.setFillColor(sf::Color(0, 0, 0, 255));
 		box.setOutlineThickness(5.0f);
 		box.setOutlineColor(sf::Color::Yellow);
-		box.setPosition(175.0f, 50.0f); 
+		box.setPosition(175.0f, 60.0f); 
 		window.draw(box);
 
 		// 타이틀
@@ -697,19 +871,26 @@ void ExplorationState::Render(sf::RenderWindow& window)
 
 		// 스탯 내용
 		float startX = 210.0f;
-		float startY = 130.0f;
-		float lineHeight = 35.0f;
+		float startY = 140.0f;
+		float lineHeight = 32.0f;
 
 		// Name
 		sf::Text nameLabel;
 		nameLabel.setFont(font);
-		nameLabel.setString("\"" + player->GetName() + "\"");
+		std::string playerName = player->GetName();
+		if (playerName.empty()) {
+
+			playerName = "UNKNOWN";
+			std::cout << "[WARNING] Player name is empty!" << std::endl;
+
+		}
+		nameLabel.setString(playerName);
 		nameLabel.setCharacterSize(24);
 		nameLabel.setFillColor(sf::Color::White);
 		nameLabel.setPosition(startX, startY);
 		window.draw(nameLabel);
 
-		startY += lineHeight * 1.5f;
+		startY += lineHeight * 1.3f;
 
 		// Level
 		sf::Text levelText;
@@ -735,7 +916,7 @@ void ExplorationState::Render(sf::RenderWindow& window)
 		hpText.setPosition(startX, startY);
 		window.draw(hpText);
 
-		startY += lineHeight * 1.5f;
+		startY += lineHeight * 1.3f;
 
 		// Attack
 		sf::Text atText;
@@ -761,7 +942,7 @@ void ExplorationState::Render(sf::RenderWindow& window)
 		dfText.setPosition(startX, startY);
 		window.draw(dfText);
 
-		startY += lineHeight * 1.5f;
+		startY += lineHeight * 1.3f;
 
 		// Gold
 		sf::Text goldText;
@@ -774,7 +955,7 @@ void ExplorationState::Render(sf::RenderWindow& window)
 		goldText.setPosition(startX, startY);
 		window.draw(goldText);
 
-		startY += lineHeight * 1.5f;
+		startY += lineHeight * 1.3f;
 
 		// EXP
 		sf::Text expText;
@@ -787,7 +968,7 @@ void ExplorationState::Render(sf::RenderWindow& window)
 		expText.setPosition(startX, startY);
 		window.draw(expText);
 
-		startY += lineHeight;
+		startY += lineHeight * 0.9f;
 
 		// Next Level
 		sf::Text nextText;
@@ -800,7 +981,7 @@ void ExplorationState::Render(sf::RenderWindow& window)
 		nextText.setPosition(startX, startY);
 		window.draw(nextText);
 
-		startY += lineHeight * 1.5f;
+		startY += lineHeight * 1.2f;
 
 		// Location
 		sf::Text locationText;
@@ -823,7 +1004,7 @@ void ExplorationState::Render(sf::RenderWindow& window)
 		// 중앙 정렬
 		sf::FloatRect closeBounds = closeText.getLocalBounds();
 		closeText.setOrigin(closeBounds.width / 2.0f, 0);
-		closeText.setPosition(400.0f, 520.0f);
+		closeText.setPosition(400.0f, 510.0f);
 		window.draw(closeText);
 	}
 
