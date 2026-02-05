@@ -88,6 +88,15 @@ void WaterfallMap::LoadMap()
 
     }
 
+    // 상자 아이템
+    chests.clear();
+
+    chests.push_back(ChestData(sf::Vector2i(10, 10), "Tough Glove"));
+    tiles[10][10].SetType(TileType::Chest);
+
+    chests.push_back(ChestData(sf::Vector2i(15, 10), "Manly Bandanna"));
+    tiles[10][15].SetType(TileType::Chest);
+
     std::cout << "Waterfall loaded! Door at top (Snowdin)." << std::endl;
 
 }

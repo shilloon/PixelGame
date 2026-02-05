@@ -1,4 +1,5 @@
 #include "../public/Map/Map.h"
+#include "../public/Core/GameData.h"
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
@@ -171,8 +172,86 @@ std::unique_ptr<Boss> Map::SpawnBoss()
 
 }
 
+ChestData* Map::GetChestAt(const sf::Vector2i& gridPos)
+{
+	
+	for (auto& chest : chests) {
+
+		if (chest.position == gridPos) {
+
+			return &chest;
+
+		}
+
+	}
+
+	return nullptr;
+
+}
+
+bool Map::OpenChest(const sf::Vector2i& gridPos)
+{
+
+	ChestData* chest = GetChestAt(gridPos);
+	if (chest && !chest->isOpened) {
+
+		chest->isOpened = true;
+
+		// 전역 상태 저장
+		GameData::GetInstance()->MarkChestOpened(mapName, gridPos);
+
+		// 상자 타일을 일반 타일로 변경
+		if (gridPos.x >= 0 && gridPos.x < width && gridPos.y >= 0 && gridPos.y < height) {
+
+			tiles[gridPos.y][gridPos.x].SetType(TileType::Floor);
+
+		}
+
+		return true;
+
+	}
+
+	return false;
+
+}
+
+ShopData* Map::GetShopAt(const sf::Vector2i& gridPos)
+{
+	
+	for (auto& shop : shops) {
+
+		if (shop.position == gridPos) {
+
+			return &shop;
+
+		}
+
+	}
+
+	return nullptr;
+
+}
+
 void Map::Render(sf::RenderWindow& window)
 {
+
+	// 상자 상태 업데이트
+	for (auto& chest : chests) {
+
+		if (GameData::GetInstance()->IsChestOpened(mapName, chest.position)) {
+
+			chest.isOpened = true;
+
+			// Floor 변경
+			if (chest.position.x >= 0 && chest.position.x < width && chest.position.y >= 0 && chest.position.y < height) {
+
+				tiles[chest.position.y][chest.position.x].SetType(TileType::Floor);
+
+			}
+
+		}
+
+	}
 
 	// 모든 파일 랜더링
 	for (int y = 0; y < height; ++y) {

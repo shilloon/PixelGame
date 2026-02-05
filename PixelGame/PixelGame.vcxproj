@@ -23,6 +23,7 @@
     <ClCompile Include="private\Battle\BattleSystem.cpp" />
     <ClCompile Include="private\Battle\UI\Button.cpp" />
     <ClCompile Include="private\Core\Game.cpp" />
+    <ClCompile Include="private\Core\GameData.cpp" />
     <ClCompile Include="private\Core\GameStateManager.cpp" />
     <ClCompile Include="private\Entities\Boss.cpp" />
     <ClCompile Include="private\Entities\Character.cpp" />
@@ -41,6 +42,7 @@
     <ClCompile Include="private\States\BattleState.cpp" />
     <ClCompile Include="private\States\ExplorationState.cpp" />
     <ClCompile Include="private\States\InventoryState.cpp" />
+    <ClCompile Include="private\States\ShopState.cpp" />
     <ClCompile Include="private\States\TestBattleState.cpp" />
     <ClCompile Include="private\States\TestButtonState.cpp" />
     <ClCompile Include="private\States\TestCharacterState.cpp" />
@@ -50,6 +52,7 @@
     <ClCompile Include="public\Battle\Actions\DefendAction.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="public\Core\GameData.h" />
     <ClInclude Include="public\Items\Armor.h" />
     <ClInclude Include="public\Items\HealingItem.h" />
     <ClInclude Include="public\Items\IEquipable.h" />
@@ -81,6 +84,7 @@
     <ClInclude Include="public\States\ExplorationState.h" />
     <ClInclude Include="public\States\IGameState.h" />
     <ClInclude Include="public\States\InventoryState.h" />
+    <ClInclude Include="public\States\ShopState.h" />
     <ClInclude Include="public\States\TestBattleState.h" />
     <ClInclude Include="public\States\TestButtonState.h" />
     <ClInclude Include="public\States\TestCharacterState.h" />

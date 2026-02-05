@@ -100,6 +100,15 @@ void SnowdinMap::LoadMap()
 
     }
 
+    // 상자 아이템
+    chests.clear();
+
+    chests.push_back(ChestData(sf::Vector2i(5, 5), "Spider Donut"));
+    tiles[5][5].SetType(TileType::Chest);
+
+    chests.push_back(ChestData(sf::Vector2i(18, 8), "Toy Knife"));
+    tiles[8][18].SetType(TileType::Chest);
+
     std::cout << "Snowdin loaded! Doors at top (Ruins) and bottom (Waterfall)." << std::endl;
 
 }

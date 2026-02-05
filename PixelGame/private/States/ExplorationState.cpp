@@ -3,6 +3,7 @@
 #include "../public/Map/Maps/TestMap.h"
 #include "../public/Items/ItemFactory.h"
 #include "../public/states/InventoryState.h"
+#include "../public/States/ShopState.h"
 #include <iostream>
 #include <sstream>
 #include <cmath>
@@ -22,7 +23,13 @@ ExplorationState::ExplorationState(std::shared_ptr<Player> playerPtr, std::uniqu
 	transitionDuration(1.0f),
 	nextMapName(""),
 	nextMapSpawnPos(0, 0),
-	showStats(false)
+	showStats(false),
+	showInteractionPrompt(false),
+	nearbyChestPos(-1, -1),
+	nearbyShopPos(-1, -1),
+	shopEntryCooldown(1.0f),
+	shopEntryTimer(0.0f),
+	lastShopPosition(-999, -999)
 {
 
 	// 카메라 초기화
@@ -133,6 +140,207 @@ void ExplorationState::CheckDoorTransition()
 	// 맵 전환 시작
 	TransitionToMap(destMap, destPos);
 
+}
+
+void ExplorationState::CheckNearbyChest()
+{
+
+	if (!player || !currentMap) {
+
+		nearbyChestPos = sf::Vector2i(-1, -1);
+		if (nearbyChestPos.x < 0) {
+
+			showInteractionPrompt = false;
+
+		}
+
+		return;
+
+	}
+
+	// 플레이어 위치
+	sf::Vector2i playerGrid = currentMap->WorldToGrid(player->GetPosition());
+
+	// 플레이어 바라보는 방향 체크
+	sf::Vector2i checkDir(0, 0);
+	auto facing = player->GetFacingDirection();
+
+	switch (facing) {
+
+	case Player::Direction::Up:
+		checkDir = sf::Vector2i(0, -1);
+		break;
+
+	case Player::Direction::Down:
+		checkDir = sf::Vector2i(0, 1);
+		break;
+
+	case Player::Direction::Left:
+		checkDir = sf::Vector2i(-1, 0);
+		break;
+
+	case Player::Direction::Right:
+		checkDir = sf::Vector2i(1, 0);
+		break;
+
+	}
+
+	sf::Vector2i checkPos = playerGrid + checkDir;
+
+	// 맵 범위 체크
+	if (checkPos.x < 0 || checkPos.x >= currentMap->GetWidth() || checkPos.y < 0 || checkPos.y >= currentMap->GetHeight()) {
+
+		nearbyChestPos = sf::Vector2i(-1, -1);
+		return;
+
+	}
+
+	// 상자 여부
+	ChestData* chest = currentMap->GetChestAt(checkPos);
+	if (chest && !chest->isOpened) {
+
+		nearbyChestPos = checkPos;
+
+		// 프롬프트 위치
+		sf::Vector2f chestWorldPos = currentMap->GridToWorld(checkPos);
+		interactionPrompt.setString("Press Z to open");
+		interactionPrompt.setPosition(chestWorldPos.x - 30.0f, chestWorldPos.y - 40.0f);
+
+		showInteractionPrompt = true;
+
+	}
+	else {
+
+		nearbyChestPos = sf::Vector2i(-1, -1);
+
+		if (nearbyShopPos.x < 0) {
+
+			showInteractionPrompt = false;
+
+		}
+
+	}
+
+}
+
+void ExplorationState::CheckShopEntry()
+{
+
+	if (!player || !currentMap || !stateManager) {
+
+		return;
+
+	}
+
+	if (shopEntryTimer > 0.0f) {
+
+		return;
+
+	}
+
+	// 플레이어가 서 있는 타일
+	sf::Vector2i playerGrid = currentMap->WorldToGrid(player->GetPosition());
+
+	if (shopEntryTimer > 0.0f || playerGrid == lastShopPosition) {
+
+		const Tile* currentTile = currentMap->GetTileAt(playerGrid.x, playerGrid.y);
+		if (currentTile && currentTile->GetType() != TileType::Shop) {
+
+			lastShopPosition = sf::Vector2i(-999, -999);
+
+		}
+
+		return;
+
+	}
+
+	const Tile* currentTile = currentMap->GetTileAt(playerGrid.x, playerGrid.y);
+	if (currentTile && currentTile->GetType() == TileType::Shop) {
+
+		ShopData* shop = currentMap->GetShopAt(playerGrid);
+		if (shop) {
+
+			std::cout << "\n[Entering Shop: " << shop->shopName << "]" << std::endl;
+
+			lastShopPosition = playerGrid;
+			shopEntryTimer = shopEntryCooldown;
+
+			auto shopState = std::make_unique<ShopState>(player, shop);
+			stateManager->PushState(std::move(shopState));
+
+		}
+
+	}
+	else {
+
+		if (lastShopPosition.x >= 0) {
+
+			lastShopPosition = sf::Vector2i(-999, -999);
+
+		}
+
+	}
+
+}
+
+void ExplorationState::OpenChest()
+{
+
+	if (!player || !currentMap) {
+
+		return;
+
+	}
+
+	ChestData* chest = currentMap->GetChestAt(nearbyChestPos);
+	if (!chest || chest->isOpened) {
+
+		return;
+
+	}
+
+	// 인벤토리 가득찬지 확인
+	if (player->IsInventoryFull()) {
+
+		std::cout << "\n=== INVENTORY FULL ===" << std::endl;
+		std::cout << "Your inventory is full!" << std::endl;
+		std::cout << "Make some space and try again." << std::endl;
+		std::cout << "======================" << std::endl;
+
+		// 상자 열지 않기
+		return;
+	}
+
+	// 아이템 생성
+	auto item = ItemFactory::CreateItem(chest->itemName);
+	if (!item) {
+
+		std::cout << "Error: Unknown item " << chest->itemName << std::endl;
+		return;
+
+	}
+
+	// 인벤토리에 추가
+	bool added = player->AddItem(item);
+	if (added) {
+
+		currentMap->OpenChest(nearbyChestPos);
+
+		std::cout << "\n=== CHEST OPENED ===" << std::endl;
+		std::cout << "Found: " << chest->itemName << "!" << std::endl;
+		std::cout << "Added to inventory!" << std::endl;
+		std::cout << "==================" << std::endl;
+
+		showInteractionPrompt = false;
+
+	}
+	else {
+
+		std::cout << "\n=== INVENTORY FULL ===" << std::endl;
+		std::cout << "Could not add item." << std::endl;
+		std::cout << "======================" << std::endl;
+
+	}
 }
 
 void ExplorationState::TransitionToMap(const std::string& mapName, const sf::Vector2i& spawnPos)
@@ -369,13 +577,20 @@ void ExplorationState::Enter()
 		instructionText.setFont(font);
 		instructionText.setString(
 			"WASD: Move | C/I: Stats | X: Inventory\n"
-			"GREEN: Monsters | BROWN: Doors\n"
+			"Z: Interact (Chest)  | GREEN: Monsters | BROWN: Doors\n"
 			"[DEBUG] L: +50 EXP | H: Heal | B: Battle\n"
 			"[ITEM] 1:Candy 2:Knife 3:Ribbon 4:Use/Equip 5:List 0:Clear\n"
 			"ESC: Exit"
 		);
 		instructionText.setCharacterSize(14);
 		instructionText.setFillColor(sf::Color::Yellow);
+
+		// 상호 작용 텍스트
+		interactionPrompt.setFont(font);
+		interactionPrompt.setString("Press Z to open");
+		interactionPrompt.setCharacterSize(20);
+		interactionPrompt.setFillColor(sf::Color::Yellow);
+		interactionPrompt.setStyle(sf::Text::Bold);
 
 		// 맵 전환 텍스트 초기화
 		mapTransitionText.setFont(font);
@@ -420,6 +635,7 @@ void ExplorationState::Enter()
 	}
 
 	std::cout << "Use WASD or Arrow Keys to move!" << std::endl;
+	std::cout << "Press Z near a chest to open it!" << std::endl;
 	std::cout << "Press C to view your stats!" << std::endl;
 	std::cout << "Walk on green tiles (grass) to find monsters!" << std::endl;
 	std::cout << "Walk on brown tiles (doors) to change maps!" << std::endl;
@@ -469,8 +685,12 @@ void ExplorationState::Update(float deltaTime)
 			isTransitioning = false;
 			transitionTimer = 0.0f;
 
-			// 조우 쿨타운 리셋
+			// 조우 쿨다운 리셋
 			encounterTimer = encounterCooldown;
+
+			// 상점 쿨다운 리셋
+			shopEntryTimer = 0.0f;
+			lastShopPosition = sf::Vector2i(-999, -999);
 
 			std::cout << "=== Transition Complete ===" << std::endl;
 
@@ -484,6 +704,13 @@ void ExplorationState::Update(float deltaTime)
 	if (encounterTimer > 0.0f) {
 
 		encounterTimer -= deltaTime;
+
+	}
+
+	// 상점 쿨다운 감소
+	if (shopEntryTimer > 0.0f) {
+
+		shopEntryTimer -= deltaTime;
 
 	}
 
@@ -509,8 +736,12 @@ void ExplorationState::Update(float deltaTime)
 
 			// 랜덤 인카운터 체크
 			CheckRandomEncounter();
+			CheckShopEntry();
 
 		}
+
+		CheckNearbyChest();
+
 	}
 
 	// 카메라 업데이트
@@ -559,6 +790,21 @@ void ExplorationState::HandleInput(const sf::Event& event)
 				std::cout << "\n[Opening Inventory]" << std::endl;
 				auto inventoryState = std::make_unique<InventoryState>(player);
 				stateManager->PushState(std::move(inventoryState));
+
+			}
+
+		}
+
+		// 상자 열기
+		if (event.key.code == sf::Keyboard::Z) {
+
+			if (showInteractionPrompt && !showStats) {
+
+				if (nearbyChestPos.x >= 0) {
+
+					OpenChest();
+
+				}
 
 			}
 
@@ -782,6 +1028,13 @@ void ExplorationState::Render(sf::RenderWindow& window)
 	if (player && !isTransitioning) {
 
 		player->Render(window);
+
+	}
+
+	// 상호작용 프롬프트 
+	if (showInteractionPrompt && !showStats && !isTransitioning && font.getInfo().family != "") {
+
+		window.draw(interactionPrompt);
 
 	}
 

@@ -68,12 +68,17 @@ void Tile::SetType(TileType newType)
 		walkable = true;
 		encounterZone = false;
 		break;
+		
+	case TileType::Chest:
+		visual.setFillColor(sf::Color(160, 82, 45));
+		walkable = false;
+		encounterZone = false;
 
 	}
 
 	// 테두리 추가
 	visual.setOutlineThickness(1.0f);
-	visual.setOutlineColor(sf::Color(100, 100, 100));
+	visual.setOutlineColor(sf::Color(30, 30, 30));
 
 }
 

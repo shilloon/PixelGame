@@ -11,24 +11,12 @@
 // LSP - Player는 Character를 상속 받음
 class Player : public Character {
 
-private:
+public:
 
-	// 이동 관련
-	float moveSpeed;
-	sf::Vector2f velocity;
-
-	// 경제 시스템
-	int gold;
-
-	// 인벤토리
-	std::vector<std::shared_ptr<IItem>> inventory;
-	int maxInventorySize;
-
-	// 장비 슬롯
-	std::shared_ptr<IEquipable> equippedWeapon;
-	std::shared_ptr<IEquipable> equippedArmor;
-
-
+	Player();
+	Player(const std::string& name, const sf::Vector2f& startPos);
+	~Player() override = default;
+	
 	// 방향
 	enum class Direction {
 		Up,
@@ -36,18 +24,7 @@ private:
 		Left,
 		Right
 	};
-	Direction facing;
 
-	// 비주얼 (임시)
-	sf::RectangleShape visualShape; 
-	void UpdateVisual();
-
-public:
-
-	Player();
-	Player(const std::string& name, const sf::Vector2f& startPos);
-	~Player() override = default;
-	
 	// Entity 인터페이스 구현
 	void Update(float deltaTime) override;
 	void Render(sf::RenderWindow& window) override;
@@ -56,6 +33,7 @@ public:
 	void Move(const sf::Vector2f& direction, float deltaTime);
 	void SetVelocity(const sf::Vector2f& vel) { velocity = vel; }
 	sf::Vector2f GetVelocity() const { return velocity; }
+	Direction GetFacingDirection() const { return facing; }
 
 	// 입력 처리
 	void HandleMovementInput();
@@ -95,5 +73,28 @@ public:
 
 	// 충돌 체크용
 	sf::FloatRect GetCollisionBounds() const;
+
+private:
+
+	Direction facing;
+
+	// 이동 관련
+	float moveSpeed;
+	sf::Vector2f velocity;
+
+	// 경제 시스템
+	int gold;
+
+	// 인벤토리
+	std::vector<std::shared_ptr<IItem>> inventory;
+	int maxInventorySize;
+
+	// 장비 슬롯
+	std::shared_ptr<IEquipable> equippedWeapon;
+	std::shared_ptr<IEquipable> equippedArmor;
+
+	// 비주얼 (임시)
+	sf::RectangleShape visualShape;
+	void UpdateVisual();
 
 };

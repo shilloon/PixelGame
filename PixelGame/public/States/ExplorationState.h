@@ -44,9 +44,23 @@ private:
 	float enemyTurnDelay;
 	float enemyTurnTimer;
 
+	// 상호작용
+	sf::Text interactionPrompt;
+	bool showInteractionPrompt;
+	sf::Vector2i nearbyChestPos;
+	sf::Vector2i nearbyShopPos;
+
+	// 상점 관련
+	float shopEntryCooldown;
+	float shopEntryTimer;
+	sf::Vector2i lastShopPosition;
+
 	// 메서드
 	void CheckRandomEncounter();
 	void CheckDoorTransition();
+	void CheckNearbyChest();
+	void CheckShopEntry();
+	void OpenChest();
 	void TransitionToMap(const std::string& mapName, const sf::Vector2i& spawnPos);
 	void InitiateBattle(std::unique_ptr<Monster> enemy);
 	void UpdateCamera();

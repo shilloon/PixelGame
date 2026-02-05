@@ -1,7 +1,11 @@
 ﻿  Scanning sources for module dependencies...
-  InventoryState.cpp
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\public\Entities\Player.h(73,54): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (compiling source file 'private/States/InventoryState.cpp')
+  main.cpp
+C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\public\Entities\Player.h(51,54): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (compiling source file 'main.cpp')
   
-C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\public\Battle\UI\Button.h(78,1): warning C4172: 지역 변수 또는 임시 의 주소를 반환하는 중
+  ExplorationState.cpp
+C:\Users\SSAFY\Desktop\project\PixelGame\PixelGame\public\Entities\Player.h(51,54): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (compiling source file 'private/States/ExplorationState.cpp')
+  
+  코드를 생성하고 있습니다...
   PixelGame.vcxproj -> C:\Users\SSAFY\Desktop\project\PixelGame\x64\Debug\PixelGame.exe

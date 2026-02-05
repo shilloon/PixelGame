@@ -44,6 +44,8 @@
     <ClCompile Include="private\Map\MapFactory.cpp" />
     <ClCompile Include="private\Items\ItemFactory.cpp" />
     <ClCompile Include="private\States\InventoryState.cpp" />
+    <ClCompile Include="private\Core\GameData.cpp" />
+    <ClCompile Include="private\States\ShopState.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils\Constants.h">
@@ -93,5 +95,7 @@
     <ClInclude Include="public\Items\Armor.h" />
     <ClInclude Include="public\Items\ItemFactory.h" />
     <ClInclude Include="public\States\InventoryState.h" />
+    <ClInclude Include="public\Core\GameData.h" />
+    <ClInclude Include="public\States\ShopState.h" />
   </ItemGroup>
 </Project>

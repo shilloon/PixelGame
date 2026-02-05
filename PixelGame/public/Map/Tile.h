@@ -10,7 +10,8 @@ enum class TileType {
 	Wall, // 벽 (충돌)
 	Door, // 문 (맵 전환)
 	Grass, // 풀 (랜덤 인카운터 발생)
-	Shop // 상점
+	Shop, // 상점
+	Chest // 상자
 };
 
 // SRP - 타일 하나의 정보만 관리

@@ -92,6 +92,18 @@ void RuinsMap::LoadMap()
 
     }
 
+    // 상자 아이템
+    chests.clear();
+
+    chests.push_back(ChestData(sf::Vector2i(3, 3), "Monster Candy"));
+    tiles[3][3].SetType(TileType::Chest);
+
+    chests.push_back(ChestData(sf::Vector2i(20, 3), "Stick"));
+    tiles[3][20].SetType(TileType::Chest);
+
+    chests.push_back(ChestData(sf::Vector2i(12, 10), "Bandage"));
+    tiles[10][12].SetType(TileType::Chest);
+
     std::cout << "Ruins loaded! Exit to Snowdin at bottom center." << std::endl;
 
 }

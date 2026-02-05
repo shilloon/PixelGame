@@ -1,0 +1,4 @@
+#include "../public/Core/GameData.h"
+
+// ΩÃ±€≈Ê ¿ŒΩ∫≈œΩ∫ √ ±‚»≠
+GameData* GameData::instance = nullptr;

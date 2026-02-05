@@ -4,9 +4,43 @@
 #include "../Utils/Constants.h"
 #include "../Entities/Monster.h"
 #include "../Entities/Boss.h"
+#include "../Items/IItem.h"
 #include <vector>
 #include <memory>
 #include <string>
+
+// 상자 정보
+struct ChestData {
+
+	sf::Vector2i position;
+	std::string itemName;
+	bool isOpened;
+
+	ChestData(const sf::Vector2i& pos, const std::string& item)
+		: position(pos), itemName(item), isOpened(false) {}
+
+};
+
+// 상점 정보
+struct ShopData {
+
+	sf::Vector2i position; // 상점 위치
+	std::string shopName; // 상점 이름
+	std::string shopKeeper; // 상점 주인 이름
+	std::vector<std::string> itemForSale; // 판매 아이템 리스트
+	std::string welcomeMessage; // 환영 메세지
+	std::string buyMessage; // 구매 시 메세지
+	std::string sellMessage; // 판매 시 메세지
+	std::string exitMessage; // 나갈 때 메세지
+
+	ShopData(const sf::Vector2i& pos, const std::string& name, const std::string& keeper)
+		: position(pos), shopName(name), shopKeeper(keeper),
+		welcomeMessage("Welcome!"),
+		buyMessage("Thank you!"),
+		sellMessage("Thanks for selling!"),
+		exitMessage("Come again!") { }
+
+};
 
 // OCP - 맵 확장은 상속으로
 class Map {
@@ -23,6 +57,9 @@ protected:
 
 	// 맵 한정 몬스터들
 	std::vector<std::string> possibleMonsterNames;
+
+	std::vector<ChestData> chests;
+	std::vector<ShopData> shops;
 
 	// 보스
 	bool hasBoss;
@@ -53,6 +90,13 @@ public:
 
 	// 보스 생성
 	std::unique_ptr<Boss> SpawnBoss();
+
+	// 상자 관련
+	ChestData* GetChestAt(const sf::Vector2i& gridPos);
+	bool OpenChest(const sf::Vector2i& gridPos);
+
+	// 상점 관련
+	ShopData* GetShopAt(const sf::Vector2i& gridPos);
 
 	// 렌더링
 	void Render(sf::RenderWindow& window);

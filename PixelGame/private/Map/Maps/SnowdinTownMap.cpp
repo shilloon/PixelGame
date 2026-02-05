@@ -32,7 +32,7 @@ void SnowdinTownMap::LoadMap()
     {1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1},
     {1,0,0,0,0,0,0,0,0,1,0,0,0,4,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1},
     {1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1},
-    {1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,1,1,1,1,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1},
     {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
     {1,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,1},
     {1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,1}, 
@@ -86,6 +86,30 @@ void SnowdinTownMap::LoadMap()
 
                 type = TileType::Shop;
                 tiles[y][x].SetType(type);
+
+                {
+
+                    ShopData shop(sf::Vector2i(x, y), "Snowdin Shop", "Snowdin ShopKeeper");
+
+                    shop.itemForSale = {
+                        "Monster Candy",
+                        "Spider Donut",
+                        "Cinnamon Bun",
+                        "Butterscotch Pie",
+                        "Toy Knife",
+                        "Tough Glove",
+                        "Faded Ribbon",
+                        "Manly Bandanna"
+                    };
+
+                    shop.welcomeMessage = "Welcome to Snowdin Shop!\nWhat can i do for you?";
+                    shop.buyMessage = "Thanks for your purchase!";
+                    shop.sellMessage = "Thanks! i'll take good care of it.";
+                    shop.exitMessage = "Come back soon!";
+                    shops.push_back(shop);
+
+                }
+
                 break;
 
             }
@@ -93,5 +117,14 @@ void SnowdinTownMap::LoadMap()
         }
 
     }
+
+    // 상자 아이템
+    chests.clear();
+
+    chests.push_back(ChestData(sf::Vector2i(8, 8), "Cinnamon Bun"));
+    tiles[8][8].SetType(TileType::Chest);
+
+    chests.push_back(ChestData(sf::Vector2i(20, 8), "Faded Ribbon"));
+    tiles[8][20].SetType(TileType::Chest);
 
 }
